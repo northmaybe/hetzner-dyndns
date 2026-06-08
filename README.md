@@ -68,13 +68,26 @@ Logging is via `tracing` at `INFO` by default. Override with `RUST_LOG`, e.g.
 
 ## Docker
 
+A prebuilt multi-arch image (linux/amd64, linux/arm64) is published to the GitHub
+Container Registry by the `.github/workflows/docker.yml` workflow on every push to
+`main` and on `v*` tags:
+
 ```sh
-docker build -t hetzner-dyndns .
 docker run -d --restart unless-stopped -p 8080:8080 \
   -e DOMAIN=example.com \
   -e HETZNER_API_TOKEN=xxxxxxxx \
   -e NAMES=@,www \
   -e TOKEN=mysecret \
+  ghcr.io/northmaybe/hetzner-dyndns:latest
+```
+
+Or build it yourself from source:
+
+```sh
+docker build -t hetzner-dyndns .
+docker run -d --restart unless-stopped -p 8080:8080 \
+  -e DOMAIN=example.com -e HETZNER_API_TOKEN=xxxxxxxx \
+  -e NAMES=@,www -e TOKEN=mysecret \
   hetzner-dyndns
 ```
 
