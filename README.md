@@ -5,6 +5,10 @@ It exposes a single update endpoint and writes the supplied IP address(es) into 
 Hetzner DNS zone. Responses follow the dyndns2 protocol, so routers such as the AVM
 FRITZ!Box can use it directly.
 
+## Transparency Notice
+
+This project is 100% AI-generated code.
+
 ## Configuration
 
 All configuration is via environment variables:
